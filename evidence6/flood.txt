@@ -1,0 +1,33 @@
+== hv1: vxlan100 before any traffic
+ce:bb:f2:14:07:9e vlan 1 master br100 permanent
+ce:bb:f2:14:07:9e master br100 permanent
+00:00:00:00:00:00 dst 10.98.0.2 self permanent
+00:00:00:00:00:00 dst 10.98.0.3 self permanent
+PING 10.98.50.11 (10.98.50.11) 56(84) bytes of data.
+64 bytes from 10.98.50.11: icmp_seq=1 ttl=64 time=0.329 ms
+64 bytes from 10.98.50.11: icmp_seq=2 ttl=64 time=0.159 ms
+
+--- 10.98.50.11 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.159/0.244/0.329/0.085 ms
+== captured on hv3's underlay
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on hv3-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+
+0 packets captured
+0 packets received by filter
+0 packets dropped by kernel
+== hv1: vxlan100 after
+02:00:00:64:00:0b master br100 
+ce:bb:f2:14:07:9e vlan 1 master br100 permanent
+ce:bb:f2:14:07:9e master br100 permanent
+02:00:00:64:00:0b dst 10.98.0.2 self 
+00:00:00:00:00:00 dst 10.98.0.2 self permanent
+00:00:00:00:00:00 dst 10.98.0.3 self permanent
+== hv3: vxlan100 after
+02:00:00:64:00:0a master br100 
+96:5a:ec:2c:fe:6e vlan 1 master br100 permanent
+96:5a:ec:2c:fe:6e master br100 permanent
+02:00:00:64:00:0a dst 10.98.0.1 self 
+00:00:00:00:00:00 dst 10.98.0.1 self permanent
+00:00:00:00:00:00 dst 10.98.0.2 self permanent

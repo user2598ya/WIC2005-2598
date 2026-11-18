@@ -1,0 +1,24 @@
+PING 10.98.50.11 (10.98.50.11) 56(84) bytes of data.
+64 bytes from 10.98.50.11: icmp_seq=1 ttl=64 time=0.110 ms
+64 bytes from 10.98.50.11: icmp_seq=2 ttl=64 time=0.134 ms
+64 bytes from 10.98.50.11: icmp_seq=3 ttl=64 time=0.124 ms
+
+--- 10.98.50.11 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.110/0.122/0.134/0.009 ms
+10.98.50.11 dev t1a-eth0 lladdr 02:00:00:64:00:0b REACHABLE 
+== captured on t2b meanwhile
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on t2b-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+
+0 packets captured
+0 packets received by filter
+0 packets dropped by kernel
+PING 10.98.50.11 (10.98.50.11) 56(84) bytes of data.
+64 bytes from 10.98.50.11: icmp_seq=1 ttl=64 time=0.251 ms
+64 bytes from 10.98.50.11: icmp_seq=2 ttl=64 time=0.430 ms
+
+--- 10.98.50.11 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.251/0.340/0.430/0.089 ms
+10.98.50.11 dev t2a-eth0 lladdr 02:00:00:c8:00:0b STALE 

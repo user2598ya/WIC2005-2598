@@ -1,0 +1,3 @@
+PROBLEM: Tenant tenant1: required MTU is 1550 bytes, exceeding underlay MTU 1500 by 50 bytes.
+PROBLEM: Tenant tenant2: required MTU is 1550 bytes, exceeding underlay MTU 1500 by 50 bytes.
+Fix the design and try again: nothing was built.
