@@ -16,7 +16,7 @@
 <body>
 <p class="meta"><a href="../">← Week 2: my network, built from data</a> · <a href="../week3/">Week 3: routed, from data</a></p>
 <h1>My data centre overlay, from data</h1>
-<p class="meta">Student ID ending 2598 · generated from <code>overlay.yaml</code> by <code>make_page6.py</code> on 2026-11-18</p>
+<p class="meta">Student ID ending 2598 · generated from <code>overlay.yaml</code> by <code>make_page6.py</code> on 2026-11-19</p>
 <p id="summary">3 hypervisors and 2 tenants (5 VMs) on <code>10.98.0.0/16</code>, joined by VXLAN.
 Every tenant's MTU was checked against the underlay before anything was built.</p>
 <p>Repository: <a id="repository" href="https://github.com/user2598ya/WIC2005-2598">https://github.com/user2598ya/WIC2005-2598</a></p>
@@ -244,11 +244,21 @@ Connecting to host 10.98.50.11, port 5201
 iperf Done.</pre></section>
 
 <h2>What I learned</h2>
-<section id="answers"><section id="answer-design"><h3>Describe your design: hypervisors, tenants, VNIs and addresses. Which tenants overlap, and why did you place each VM where you did?</h3><p>(Not answered yet.)</p></section>
-<section id="answer-isolation"><h3>Two of your VMs have the same IP address. Using your evidence, explain how a ping reaches the right one — and what would have to go wrong for one tenant to see another&#x27;s traffic.</h3><p>(Not answered yet.)</p></section>
-<section id="answer-flood_learn"><h3>Using your evidence, explain what was flooded, to which hypervisors, and what each VTEP learned. With 50 hypervisors in one VNI, how many copies would one broadcast need — and how would EVPN change that?</h3><p>(Not answered yet.)</p></section>
-<section id="answer-mtu"><h3>Compare your two MTU fixes using your measurements. Which would you choose for a data centre, what does each cost, and who has to change what?</h3><p>(Not answered yet.)</p></section>
-<section id="answer-p4"><h3>If your hypervisors&#x27; VTEPs were P4 switches running the lecture&#x27;s vtep.p4, what would have to fill the vtep_encap table, and how? What would replace flood-and-learn?</h3><p>(Not answered yet.)</p></section></section>
+<section id="answers"><section id="answer-design"><h3>Describe your design: hypervisors, tenants, VNIs and addresses. Which tenants overlap, and why did you place each VM where you did?</h3><p>My design use 3 hypervisors which are hv1, hv2 and hv3. It consists of 2 tenant, tenant1 with VNI 100 and tenant2 with VNI 200. Both tenants use same ip network (10.98.50.0/24) to demonstrate overlapping ip addresses. tenan1 has 3 VMs, t1a on hv1, t1b on hv2 and t1c on hv3 while tenant2 has 2 VMs, t2a on hv2 and t2b on hv3. I placed the VMs across different hypervisors to show that tenant&#x27;s network can communicate across multiple hypervisors using VXLAN. All hypervisors communicate through the underlay network, 10.98.0.0/24.</p></section>
+<section id="answer-isolation"><h3>Two of your VMs have the same IP address. Using your evidence, explain how a ping reaches the right one — and what would have to go wrong for one tenant to see another&#x27;s traffic.</h3><p>Both tenants have VM using the same ip address, 10.98.50.11. However, the VMs belong to different VXLAN network. tenant1 uses VNI 100 while tenant2 uses VNI 200. 
+When t1a sends a ping, it reaches t1b through VNI 100. Meanwhile, t2a reaches t2b through VNI 200.</p><p>Based on my evidence, both ping were successful but each tenant had diffrent destination MAC address. Tenant1 used 02:00:00:64:00:0b, whereas tenant2 used 02:00:00:c8:00:0b. 
+This shows that the VNI keeps the two tenant networks separate even though they share the same IP address range.If the VNI or bridge is configured incorrectly, traffic may 
+be sent to the wrong tenant, which can cause an isolation problem.</p></section>
+<section id="answer-flood_learn"><h3>Using your evidence, explain what was flooded, to which hypervisors, and what each VTEP learned. With 50 hypervisors in one VNI, how many copies would one broadcast need — and how would EVPN change that?</h3><p>Initially,  each VTEP had flood entries pointing to the other hypervisors that hosted the same tenant. When t1a sent a ping to t1b, an ARP broadcast was sent through VN1 100 to hv2 
+and hv3 to find destionation VM. This process helped the VTEPs learn the MAC addresses of remote VMs.</p><p>From my evidence, hv1 learned the MAC address of t1b (02:00:00:64:00:0b) through hv2. Meanwhile, hv3 learned the MAC address of t1a (02:00:00:64:00:0a) through hv1.</p><p>If there are 50 hypervisors in one VNI, a broadcast from one hypervisor would be sent to the other 49 hypervisors. EVPN improves this process by using a control plane 
+to share MAC address and VTEP information which reduces unnecessary broadcast flooding.</p></section>
+<section id="answer-mtu"><h3>Compare your two MTU fixes using your measurements. Which would you choose for a data centre, what does each cost, and who has to change what?</h3><p>Fix A uses a tenant MTU of 1450 bytes and an underlay MTU of 1500 bytes. It achieved 1.72 gbits/sec in the iperf3 test. Fix B uses a tenant MTU of 1500 bytes 
+and an underlay MTU of 9000 bytes. It achieved a higher throughput of 2.86 gbits/sec.</p><p>For Fix A, the tenant VMs need to use a smaller MTU, but no changes are needed to the underlay network. For Fix B, the network administrator needs to configure 
+ the underlay switches and links to support jumbo frames with an MTU of 9000 bytes. The tenant VMs can keep their original 1500 byte MTU.</p><p>I would choose Fix B for a data centre because it provides higher throughput and maintains the 1500 byte tenant MTU. Fix A is suitable when the underlay 
+ network cannot support jumbo frames.</p></section>
+<section id="answer-p4"><h3>If your hypervisors&#x27; VTEPs were P4 switches running the lecture&#x27;s vtep.p4, what would have to fill the vtep_encap table, and how? What would replace flood-and-learn?</h3><p>If the hypervisors used P4 switches as VTEPs, the vtep_encap table would need entries containing the destination VTEP IP address and the correct VNI for each remote VM.
+These entries could be added by a network controller using P4Runtime which provides the P4 switch with the required MAC address and VTEP information.</p><p>Instead of flood-and-learn, EVPN could be used to share MAC address and VTEP information between hypervisors. This helps each VTEP know where to send
+packets without flooding them to other hypervisors.</p></section></section>
 
 <script type="application/json" id="overlay-data">{
   "design": {
