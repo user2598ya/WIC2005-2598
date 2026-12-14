@@ -1,0 +1,25 @@
+Reading current API configuration...
+Logged in as netops
+
+Planned changes: 9
+  create_vlan: VLAN 30 name=guests
+  create_vlan: VLAN 40 name=management
+  create_vlan: VLAN 50 name=students
+  create_vlan: VLAN 60 name=printers
+  delete_vlan: VLAN 99
+  create_acl: guests-no-ssh
+  create_acl: users-to-servers-https
+  create_acl: students-to-servers-http
+  create_acl: guests-no-users
+
+DRY RUN: No changes were applied.
+HTTP/1.1 200 OK
+Server: labapi/1.0 Python/3.12.16
+Date: Mon, 14 Dec 2026 08:36:01 GMT
+Content-Type: application/json
+Content-Length: 33
+
+{
+  "writes": 0,
+  "items": []
+}

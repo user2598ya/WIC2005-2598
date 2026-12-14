@@ -1,0 +1,66 @@
+HTTP/1.1 404 Not Found
+Server: labapi/1.0 Python/3.12.16
+Date: Thu, 10 Dec 2026 22:04:41 GMT
+Content-Type: application/json
+Content-Length: 35
+
+{
+  "error": "VLAN 77 not found"
+}
+HTTP/1.1 405 Method Not Allowed
+Server: labapi/1.0 Python/3.12.16
+Date: Thu, 10 Dec 2026 22:05:34 GMT
+Content-Type: application/json
+Content-Length: 54
+Allow: GET, PUT, PATCH, DELETE
+
+{
+  "error": "POST is not allowed on a single VLAN"
+}
+HTTP/1.1 400 Bad Request
+Server: labapi/1.0 Python/3.12.16
+Date: Thu, 10 Dec 2026 22:06:07 GMT
+Content-Type: application/json
+Content-Length: 52
+
+{
+  "error": "the request body is not valid JSON"
+}
+HTTP/1.1 401 Unauthorized
+Server: labapi/1.0 Python/3.12.16
+Date: Thu, 10 Dec 2026 22:07:14 GMT
+Content-Type: application/json
+Content-Length: 45
+WWW-Authenticate: Bearer realm="labapi", error="invalid_token", error_description="expired"
+
+{
+  "error": "token expired: log in again"
+}
+HTTP/1.1 422 Unprocessable Entity
+Server: labapi/1.0 Python/3.12.16
+Date: Thu, 10 Dec 2026 22:08:16 GMT
+Content-Type: application/json
+Content-Length: 57
+
+{
+  "error": "id must be a VLAN number from 1 to 4094"
+}
+HTTP/1.1 409 Conflict
+Server: labapi/1.0 Python/3.12.16
+Date: Thu, 10 Dec 2026 22:08:37 GMT
+Content-Type: application/json
+Content-Length: 63
+
+{
+  "error": "VLAN 10 already exists: use PUT to replace it"
+}
+HTTP/1.1 403 Forbidden
+Server: labapi/1.0 Python/3.12.16
+Date: Thu, 10 Dec 2026 22:10:07 GMT
+Content-Type: application/json
+Content-Length: 46
+
+{
+  "error": "viewer has a read-only token"
+}
+200 200 200 200 200 429 429 429 429 429

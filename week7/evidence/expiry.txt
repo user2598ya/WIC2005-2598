@@ -1,0 +1,39 @@
+Reading current API configuration...
+Logged in as netops
+
+Planned changes: 9
+  create_vlan: VLAN 30 name=guests
+  create_vlan: VLAN 40 name=management
+  create_vlan: VLAN 50 name=students
+  create_vlan: VLAN 60 name=printers
+  delete_vlan: VLAN 99
+  create_acl: guests-no-ssh
+  create_acl: users-to-servers-https
+  create_acl: students-to-servers-http
+  create_acl: guests-no-users
+
+Applying changes...
+Creating VLAN 30: guests
+Rate limited: waiting 1s
+Creating VLAN 40: management
+Creating VLAN 50: students
+Rate limited: waiting 1s
+Creating VLAN 60: printers
+Deleting VLAN 99
+Rate limited: waiting 1s
+Token expired: logging in again
+Logged in as netops
+Creating ACL: guests-no-ssh
+Creating ACL: users-to-servers-https
+Rate limited: waiting 1s
+Creating ACL: students-to-servers-http
+Creating ACL: guests-no-users
+Rate limited: waiting 1s
+
+Verifying final configuration...
+Rate limited: waiting 1s
+Token expired: logging in again
+Logged in as netops
+
+SUCCESS: API configuration matches intent.yaml.
+Total HTTP requests: 24

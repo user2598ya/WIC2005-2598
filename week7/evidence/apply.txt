@@ -1,0 +1,205 @@
+Reading current API configuration...
+Logged in as netops
+Server unavailable: retrying in 1.5s
+
+Planned changes: 9
+  create_vlan: VLAN 30 name=guests
+  create_vlan: VLAN 40 name=management
+  create_vlan: VLAN 50 name=students
+  create_vlan: VLAN 60 name=printers
+  delete_vlan: VLAN 99
+  create_acl: guests-no-ssh
+  create_acl: users-to-servers-https
+  create_acl: students-to-servers-http
+  create_acl: guests-no-users
+
+Applying changes...
+Creating VLAN 30: guests
+Creating VLAN 40: management
+Creating VLAN 50: students
+Connection error: retrying in 1.3s
+Server unavailable: retrying in 2.3s
+Connection error: retrying in 4.4s
+Creating VLAN 60: printers
+Connection error: retrying in 1.0s
+Server unavailable: retrying in 2.4s
+Deleting VLAN 99
+Creating ACL: guests-no-ssh
+Creating ACL: users-to-servers-https
+Creating ACL: students-to-servers-http
+Server unavailable: retrying in 1.4s
+Creating ACL: guests-no-users
+
+Verifying final configuration...
+
+SUCCESS: API configuration matches intent.yaml.
+Total HTTP requests: 21
+HTTP/1.1 200 OK
+Server: labapi/1.0 Python/3.12.16
+Date: Mon, 14 Dec 2026 08:37:34 GMT
+Content-Type: application/json
+Content-Length: 1795
+
+{
+  "writes": 9,
+  "items": [
+    {
+      "seq": 1,
+      "time": "08:36:48",
+      "method": "PUT",
+      "path": "/api/v1/vlans/30",
+      "status": 201,
+      "change": "created VLAN 30 guests"
+    },
+    {
+      "seq": 2,
+      "time": "08:36:48",
+      "method": "PUT",
+      "path": "/api/v1/vlans/40",
+      "status": 201,
+      "change": "created VLAN 40 management"
+    },
+    {
+      "seq": 3,
+      "time": "08:36:48",
+      "method": "PUT",
+      "path": "/api/v1/vlans/50",
+      "status": 201,
+      "change": "created VLAN 50 students"
+    },
+    {
+      "seq": 4,
+      "time": "08:36:56",
+      "method": "PUT",
+      "path": "/api/v1/vlans/60",
+      "status": 201,
+      "change": "created VLAN 60 printers"
+    },
+    {
+      "seq": 5,
+      "time": "08:36:59",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 6,
+      "time": "08:36:59",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.98.30.0/24 \u2192 10.98.20.0/24 tcp/22"
+    },
+    {
+      "seq": 7,
+      "time": "08:36:59",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: permit 10.98.10.0/24 \u2192 10.98.20.0/24 tcp/443"
+    },
+    {
+      "seq": 8,
+      "time": "08:37:01",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: permit 10.98.50.0/24 \u2192 10.98.20.0/24 tcp/80"
+    },
+    {
+      "seq": 9,
+      "time": "08:37:01",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 4: deny 10.98.30.0/24 \u2192 10.98.10.0/24 any"
+    }
+  ]
+}
+HTTP/1.1 200 OK
+Server: labapi/1.0 Python/3.12.16
+Date: Mon, 14 Dec 2026 08:37:40 GMT
+Content-Type: application/json
+Content-Length: 408
+
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "default"
+    },
+    {
+      "id": 10,
+      "name": "users"
+    },
+    {
+      "id": 20,
+      "name": "servers"
+    },
+    {
+      "id": 30,
+      "name": "guests"
+    },
+    {
+      "id": 40,
+      "name": "management"
+    },
+    {
+      "id": 50,
+      "name": "students"
+    },
+    {
+      "id": 60,
+      "name": "printers"
+    }
+  ],
+  "next": null
+}
+HTTP/1.1 200 OK
+Server: labapi/1.0 Python/3.12.16
+Date: Mon, 14 Dec 2026 08:37:50 GMT
+Content-Type: application/json
+Content-Length: 833
+
+{
+  "items": [
+    {
+      "id": 1,
+      "action": "deny",
+      "src": "10.98.30.0/24",
+      "dst": "10.98.20.0/24",
+      "protocol": "tcp",
+      "port": 22,
+      "description": "guests-no-ssh"
+    },
+    {
+      "id": 2,
+      "action": "permit",
+      "src": "10.98.10.0/24",
+      "dst": "10.98.20.0/24",
+      "protocol": "tcp",
+      "port": 443,
+      "description": "users-to-servers-https"
+    },
+    {
+      "id": 3,
+      "action": "permit",
+      "src": "10.98.50.0/24",
+      "dst": "10.98.20.0/24",
+      "protocol": "tcp",
+      "port": 80,
+      "description": "students-to-servers-http"
+    },
+    {
+      "id": 4,
+      "action": "deny",
+      "src": "10.98.30.0/24",
+      "dst": "10.98.10.0/24",
+      "protocol": "any",
+      "port": null,
+      "description": "guests-no-users"
+    }
+  ],
+  "next": null
+}
