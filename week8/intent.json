@@ -1,0 +1,66 @@
+{
+  "wic2005-intent:student-id-last4": "2598",
+  "wic2005-intent:vlans": {
+    "vlan": [
+      {
+        "id": 10,
+        "name": "users"
+      },
+      {
+        "id": 20,
+        "name": "servers"
+      },
+      {
+        "id": 30,
+        "name": "guests"
+      },
+      {
+        "id": 40,
+        "name": "management"
+      },
+      {
+        "id": 50,
+        "name": "students"
+      },
+      {
+        "id": 60,
+        "name": "printers"
+      }
+    ]
+  },
+  "wic2005-intent:acl": {
+    "entry": [
+      {
+        "action": "deny",
+        "src": "10.98.30.0/24",
+        "dst": "10.98.20.0/24",
+        "protocol": "tcp",
+        "port": 22,
+        "description": "guests-no-ssh"
+      },
+      {
+        "action": "permit",
+        "src": "10.98.10.0/24",
+        "dst": "10.98.20.0/24",
+        "protocol": "tcp",
+        "port": 443,
+        "description": "users-to-servers-https"
+      },
+      {
+        "action": "permit",
+        "src": "10.98.50.0/24",
+        "dst": "10.98.20.0/24",
+        "protocol": "tcp",
+        "port": 80,
+        "description": "students-to-servers-http"
+      },
+      {
+        "action": "deny",
+        "src": "10.98.30.0/24",
+        "dst": "10.98.10.0/24",
+        "protocol": "any",
+        "description": "guests-no-users"
+      }
+    ]
+  }
+}

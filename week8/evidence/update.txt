@@ -1,0 +1,9 @@
+G4 - YANG Backward Compatibility Test
+======================================
+
+TEST 1: Revised model with optional location
+Result: BACKWARD COMPATIBLE (exit code: 0)
+
+TEST 2: Breaking model with mandatory location
+scratch-breaking/wic2005-intent.yang:54: error: the mandatory node location is illegally added
+Exit code: 1

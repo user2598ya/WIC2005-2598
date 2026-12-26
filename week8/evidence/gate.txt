@@ -1,0 +1,5 @@
+
+ERROR: YANG validation failed:
+libyang err : Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:vlans/vlan/id) (line 6)
+libyang err : List instance is missing its key "id". (/wic2005-intent:vlans/vlan) (line 8)
+libyang err : Too few "vlan" instances. (/wic2005-intent:vlans/vlan[id='60'])

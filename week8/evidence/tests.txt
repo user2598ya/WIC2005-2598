@@ -1,0 +1,53 @@
+==================================
+Testing: tests/bad-acl-duplicate-description.yaml
+INVALID: tests/bad-acl-duplicate-description.yaml
+libyang err : Duplicate instance of "entry". (/wic2005-intent:acl/entry[description='guests-no-ssh']) (line 66)
+libyang err : Duplicate instance of "entry". (/wic2005-intent:acl/entry[description='guests-no-ssh']) (line 66)
+RESULT: PASS (invalid file rejected)
+==================================
+Testing: tests/bad-acl-ipv4-block.yaml
+INVALID: tests/bad-acl-ipv4-block.yaml
+libyang err : Source prefix must be within 10.98.0.0/16. (/wic2005-intent:acl/entry[description='guests-no-ssh']/src)
+RESULT: PASS (invalid file rejected)
+==================================
+Testing: tests/bad-acl-minimum.yaml
+INVALID: tests/bad-acl-minimum.yaml
+libyang err : Too few "entry" instances. (/wic2005-intent:acl/entry[description='users-to-servers-https'])
+RESULT: PASS (invalid file rejected)
+==================================
+Testing: tests/bad-acl-port-protocol.yaml
+INVALID: tests/bad-acl-port-protocol.yaml
+libyang err : When condition "../protocol = 'tcp' or ../protocol = 'udp'" not satisfied. (/wic2005-intent:acl/entry[description='guests-no-ssh']/port)
+libyang err : Must "count(entry[port]) >= 1" depends on a node with a when condition, which has not been evaluated.
+RESULT: PASS (invalid file rejected)
+==================================
+Testing: tests/bad-vlan-minimum.yaml
+INVALID: tests/bad-vlan-minimum.yaml
+libyang err : Too few "vlan" instances. (/wic2005-intent:vlans/vlan[id='50'])
+RESULT: PASS (invalid file rejected)
+==================================
+Testing: tests/bad-vlan-name-characters.yaml
+INVALID: tests/bad-vlan-name-characters.yaml
+libyang err : Unsatisfied pattern - "user@network" does not conform to "[A-Za-z0-9_-]+". (/wic2005-intent:vlans/vlan[id='10']/name) (line 8)
+libyang err : Mandatory node "name" instance does not exist. (/wic2005-intent:vlans/vlan[id='10'])
+RESULT: PASS (invalid file rejected)
+==================================
+Testing: tests/bad-vlan-name-length.yaml
+INVALID: tests/bad-vlan-name-length.yaml
+libyang err : Unsatisfied length - string "abcdefghijklmnopqrstuvwxyz1234567" length is not allowed. (/wic2005-intent:vlans/vlan[id='10']/name) (line 8)
+libyang err : Mandatory node "name" instance does not exist. (/wic2005-intent:vlans/vlan[id='10'])
+RESULT: PASS (invalid file rejected)
+==================================
+Testing: tests/bad-vlan-range.yaml
+INVALID: tests/bad-vlan-range.yaml
+libyang err : Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:vlans/vlan/id) (line 6)
+libyang err : List instance is missing its key "id". (/wic2005-intent:vlans/vlan) (line 8)
+libyang err : Too few "vlan" instances. (/wic2005-intent:vlans/vlan[id='60'])
+RESULT: PASS (invalid file rejected)
+==================================
+Testing: tests/good.yaml
+VALID: tests/good.yaml matches wic2005-intent.yang
+RESULT: PASS (valid file accepted)
+==================================
+Tests passed: 9
+Tests failed: 0

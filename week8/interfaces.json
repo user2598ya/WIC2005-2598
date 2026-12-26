@@ -1,0 +1,38 @@
+{
+  "ietf-interfaces:interfaces": {
+    "interface": [
+      {
+        "name": "eth1",
+        "description": "uplink to the core",
+        "type": "iana-if-type:ethernetCsmacd",
+        "enabled": true,
+        "admin-status": "up",
+        "oper-status": "up",
+        "if-index": 2,
+        "statistics": {
+          "discontinuity-time": "2026-12-14T00:00:00Z"
+          },
+        "ietf-ip:ipv4": {
+          "address": [
+            {"ip": "10.98.1.1", "prefix-length": 24}
+          ]
+        }
+      },
+      {
+        "name": "lo0",
+        "admin-status": "up",
+        "oper-status": "up",
+        "if-index": 1,
+        "statistics": {
+          "discontinuity-time": "2026-12-14T00:00:00Z"
+         }, 
+        "type": "iana-if-type:softwareLoopback",
+        "ietf-ip:ipv4": {
+          "address": [
+            {"ip": "10.98.255.1", "prefix-length": 32}
+          ]
+        }
+      }
+    ]
+  }
+}

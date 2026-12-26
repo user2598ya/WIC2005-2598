@@ -1,0 +1,72 @@
+
+module example-wifi {
+  yang-version 1.1;
+  namespace "urn:example:wifi";
+  prefix wf;
+
+  import example-vlans {
+    prefix vl;
+  }
+
+  revision 2026-12-14 {
+    description
+      "Initial revision.";
+  }
+
+  container wifi {
+    list network {
+      key "ssid";
+
+      must "security = 'open' or passphrase" {
+        error-message
+          "A secured Wi-Fi network needs a passphrase.";
+      }
+
+      leaf ssid {
+        type string {
+          length "1..32";
+        }
+      }
+
+      leaf vlan {
+        type leafref {
+          path "/vl:vlans/vl:vlan/vl:id";
+        }
+      }
+
+      leaf security {
+        type enumeration {
+          enum open;
+          enum wpa2-personal;
+          enum wpa3-personal;
+        }
+        default "wpa3-personal";
+      }
+
+      leaf passphrase {
+        type string {
+          length "8..63";
+        }
+      }
+
+      leaf-list bands {
+        type enumeration {
+          enum "2.4";
+          enum "5";
+          enum "6";
+        }
+        min-elements 1;
+      }
+
+      leaf hidden {
+        type boolean;
+        default "false";
+      }
+
+      leaf clients {
+        config false;
+        type uint32;
+      }
+    }
+  }
+}
