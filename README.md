@@ -25,7 +25,7 @@
 
 ## Week 05
 ### Wrap Up
-To be updated.
+[Week 05 Wrap Up](docs/week5/README.md)
 
 
 ## Week 04
