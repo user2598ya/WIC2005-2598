@@ -40,7 +40,7 @@
 
 ## Week 02
 ### Wrap Up
-To be updated.
+[Week 02 Wrap Up](docs/README.md)
 
 
 ## Author
