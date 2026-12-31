@@ -35,7 +35,7 @@
 
 ## Week 03
 ### Understanding
-To be updated.
+[Week 03 Understanding](week3/README.md)
 
 
 ## Week 02
