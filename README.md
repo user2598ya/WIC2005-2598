@@ -12,11 +12,11 @@
 
 ## Week 07
 ### Wrap Up
-To be updated.
+[Week 07 Wrap Up](week7/README.md#wrap-up)
 
 ### E4 — Explain it
-To be updated.
-
+[Week 07 E4 Explain It](week7/README.md#e4---explain-it)
+[Week 07 Evidence](week7/evidence/)
 
 ## Week 06
 ### Wrap Up
