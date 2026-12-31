@@ -20,7 +20,7 @@
 
 ## Week 06
 ### Wrap Up
-To be updated.
+[Week 06 Warp Up](docs/week6/README.md)
 
 
 ## Week 05
@@ -44,4 +44,4 @@ To be updated.
 
 
 ## Author
-- Student ID: 2598
+- Student ID: 22002598
