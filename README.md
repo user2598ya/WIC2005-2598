@@ -30,7 +30,7 @@
 
 ## Week 04
 ### Wrap Up
-To be updated.
+[Week 04 Wrap Up](docs/week4/README.md)
 
 
 ## Week 03
