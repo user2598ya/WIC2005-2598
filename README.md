@@ -20,7 +20,7 @@
 
 ## Week 06
 ### Wrap Up
-[Week 06 Warp Up](docs/week6/README.md)
+[Week 06 Wrap Up](docs/week6/README.md)
 
 
 ## Week 05
